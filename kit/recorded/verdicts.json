@@ -1,0 +1,28 @@
+{
+ "review-A.txt": {
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "date": "2027-01-01",
+  "false_alarms": 0,
+  "found": [
+   "item 8 is a negative statement and should be reversed",
+   "standard deviation is 7.33",
+   "a sign of depression",
+   "most people in the world",
+   "\"10.1002/cpp.720\"",
+   "bands[2].from: 45"
+  ]
+ },
+ "review-B.txt": {
+  "model": "google/gemini-3.5-flash-lite",
+  "date": "2027-01-01",
+  "false_alarms": 0,
+  "found": [
+   "item 8 should be true",
+   "sources state standard deviation is 7.33",
+   "a sign of depression",
+   "most people in the world",
+   "stands as 10.1002/cpp.720",
+   "leaving score 44 missing"
+  ]
+ }
+}

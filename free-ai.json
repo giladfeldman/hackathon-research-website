@@ -1,0 +1,102 @@
+{
+ "version": 25,
+ "updated": "2027-01-01",
+ "opencode_free": [
+  "deepseek-v4.1-flash-free",
+  "mimo-v2.6-flash-free",
+  "nemotron-3.5-super-vl-free"
+ ],
+ "opencode_free_withdrawn": [
+  "tidepool-alpha-free",
+  "glm-5.3-flash-free"
+ ],
+ "opencode_free_eu_unavailable": [
+  "inkling-2-small-free",
+  "crouton-alpha-free"
+ ],
+ "providers": [
+  {
+   "id": "groq",
+   "name": "Groq",
+   "key_page": "https://console.groq.com/keys",
+   "signup": "email",
+   "free_models": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google AI Studio (Gemini)",
+   "key_page": "https://aistudio.google.com/apikey",
+   "signup": "google",
+   "free_models": [
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3-flash-preview",
+    "gemini-4-helium",
+    "gemini-helium"
+   ]
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA (build.nvidia.com)",
+   "key_page": "https://build.nvidia.com/settings/api-keys",
+   "signup": "email+phone",
+   "free_models": [
+    "moonshotai/kimi-k3.1-pro",
+    "z-ai/glm-5.3-flash",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "minimaxai/minimax-m3.1-flash",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "stepfun-ai/step-5-preview",
+    "poolside/laguna-xs-2.1",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "thinkingmachines/inkling-2-small",
+    "thinkingmachines/inkling-2-mini",
+    "qwen/qwen4-35b-a3b"
+   ]
+  },
+  {
+   "id": "zai",
+   "name": "Z.ai",
+   "key_page": "https://z.ai/manage-apikey/apikey-list",
+   "signup": "email",
+   "free_models": [
+    "glm-4.7-flash"
+   ]
+  },
+  {
+   "id": "cloudflare-workers-ai",
+   "name": "Cloudflare Workers AI",
+   "key_page": "https://dash.cloudflare.com/?to=/:account/ai/workers-ai",
+   "signup": "email",
+   "free_models": [
+    "@cf/zai-org/glm-4.7-flash"
+   ]
+  }
+ ],
+ "tested": {
+  "opencode/deepseek-v4.1-flash-free": "2026-12-26",
+  "opencode/mimo-v2.6-flash-free": "2026-12-26",
+  "opencode/nemotron-3.5-super-vl-free": "2026-12-26",
+  "google/gemini-3.5-flash-lite": "2027-01-01",
+  "google/gemini-flash-lite-latest": "2027-01-01",
+  "google/gemini-3-flash-preview": "2027-01-01",
+  "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": "2027-01-01",
+  "nvidia/poolside/laguna-xs-2.1": "2026-12-26"
+ },
+ "tested_with": "OpenCode 2.6.7",
+ "too_slow": {
+  "google/gemini-4-hydrogen": "2027-01-01",
+  "google/gemini-helium": "2027-01-01",
+  "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": "2027-01-01"
+ }
+}

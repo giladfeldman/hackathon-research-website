@@ -1,0 +1,8 @@
+FAIL  gap between bands "Around the comparison average" and "Higher than most in the comparison sample": no band covers scores between 43 and 45
+NOTE  scale.json says "verified": false. The site shows a "draft" banner until you have checked every item, number and claim against the papers and set it to true.
+PASS  10.1002/cpp.702  Construction and factorial validation of a short form of the Self-Compassion Scale
+NOTE  no DOI, not checked automatically (shown as "not peer reviewed"): Self-Compassion Scale Short Form (SCS-SF): permission, items and scoring https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf
+FAIL  10.1002/cpp.720  title does not match. Crossref has: "Factors associated with outcome of cognitive–behavioural therapy for complicated grief: A preliminary study"
+NOTE  A PASS means the paper exists with that title and year. It does NOT mean the paper says what you claim. Read it.
+
+2 problem(s). Fix them before publishing.

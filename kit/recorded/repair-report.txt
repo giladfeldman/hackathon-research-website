@@ -1,0 +1,8 @@
+Changed item 8 ("i8") reverse from false to true in scale.json, which is supported by facts.txt: "Negative statements 1, 4, 8, 9, 11 and 12. [2, p. 3]"
+Changed norm mean from 36 to 36.00 and sd from 3.77 to 7.33 in scale.json, which is supported by facts.txt: "Their average is 36.00, with a standard deviation of 7.33. [1, p. 253, Table 2]"
+Changed band 1 text in insights.json to remove claims about depression and seeing a doctor, which is supported by facts.txt: "What the sources do not say: that a low score is an illness, that it shows one, or how people outside this sample score."
+Changed band 1 sources in insights.json to remove Neff (2021) source, which is supported by facts.txt: "Negative statements 1, 4, 8, 9, 11 and 12. [2, p. 3]" and "What the sources do not say: that a low score is an illness, that it shows one..."
+Changed doi for band 2 in insights.json from 10.1002/cpp.720 to 10.1002/cpp.702, which is supported by facts.txt: "[1] ... https://doi.org/10.1002/cpp.702"
+Changed band 3 "from" value from 45 to 44 in insights.json, which is supported by facts.txt: "Ranges on this site ... within one standard deviation (29 to 43), and more than one standard deviation above it (44 to 60)."
+Changed band 3 text in insights.json to match the site's stated range definition, which is supported by facts.txt: "Ranges on this site are ours, not from the paper: ... more than one standard deviation above it (44 to 60)."
+Changed band 3 sources in insights.json to remove Neff (2021) source since the ranges and descriptions are from the site/paper norms, which is supported by facts.txt: "Ranges on this site are ours, not from the paper..."

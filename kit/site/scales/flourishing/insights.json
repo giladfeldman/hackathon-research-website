@@ -1,0 +1,46 @@
+{
+  "bands": [
+    {
+      "from": 8,
+      "to": 38,
+      "label": "Lower than most in the comparison sample",
+      "text": "Compared with 681 college students in the USA and Singapore (average 44.97, standard deviation 6.56), scores from 8 to 38 are more than one standard deviation below the average. People in this range see themselves less positively in areas such as relationships, purpose and competence than most people in that sample did. The authors give no cut-off scores.",
+      "sources": [
+        {
+          "doi": "10.1007/s11205-009-9493-y",
+          "title": "New well-being measures: Short scales to assess flourishing and positive and negative feelings",
+          "year": 2010,
+          "authors": "Diener, Wirtz, Tov, Kim-Prieto, Choi, Oishi & Biswas-Diener"
+        }
+      ]
+    },
+    {
+      "from": 39,
+      "to": 51,
+      "label": "Around the comparison average",
+      "text": "Compared with the same sample, scores from 39 to 51 are within one standard deviation of the average. This is the middle range for that sample. Averages differed between the six universities (from 42.6 to 48.1).",
+      "sources": [
+        {
+          "doi": "10.1007/s11205-009-9493-y",
+          "title": "New well-being measures: Short scales to assess flourishing and positive and negative feelings",
+          "year": 2010,
+          "authors": "Diener, Wirtz, Tov, Kim-Prieto, Choi, Oishi & Biswas-Diener"
+        }
+      ]
+    },
+    {
+      "from": 52,
+      "to": 56,
+      "label": "Higher than most in the comparison sample",
+      "text": "Compared with the same sample, scores from 52 to 56 are more than one standard deviation above the average. In the authors' words, a high score represents a person with many psychological resources and strengths.",
+      "sources": [
+        {
+          "doi": "10.1007/s11205-009-9493-y",
+          "title": "New well-being measures: Short scales to assess flourishing and positive and negative feelings",
+          "year": 2010,
+          "authors": "Diener, Wirtz, Tov, Kim-Prieto, Choi, Oishi & Biswas-Diener"
+        }
+      ]
+    }
+  ]
+}

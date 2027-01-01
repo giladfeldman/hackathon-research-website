@@ -1,0 +1,88 @@
+{
+  "bands": [
+    {
+      "from": 5,
+      "to": 9,
+      "label": "Extremely dissatisfied",
+      "text": "People who score in this range are usually extremely unhappy with their current life. Sometimes this follows a recent bad event; often it reflects dissatisfaction in several areas of life at once. The scale's author notes that help from others, such as a friend, a family member or a counsellor, may be needed.",
+      "sources": [
+        {
+          "url": "https://labs.psychology.illinois.edu/~ediener/Documents/Understanding%20SWLS%20Scores.pdf",
+          "title": "Understanding Scores on the Satisfaction with Life Scale",
+          "year": 2006,
+          "authors": "Diener"
+        }
+      ]
+    },
+    {
+      "from": 10,
+      "to": 14,
+      "label": "Dissatisfied",
+      "text": "People who score in this range are substantially dissatisfied with their lives. Several areas of life may not be going well, or one or two may be going very badly. When the dissatisfaction is a response to a recent event, people usually return over time to their former, higher level.",
+      "sources": [
+        {
+          "url": "https://labs.psychology.illinois.edu/~ediener/Documents/Understanding%20SWLS%20Scores.pdf",
+          "title": "Understanding Scores on the Satisfaction with Life Scale",
+          "year": 2006,
+          "authors": "Diener"
+        }
+      ]
+    },
+    {
+      "from": 15,
+      "to": 19,
+      "label": "Slightly below average",
+      "text": "People who score in this range usually have small but significant problems in several areas of their lives, or many areas that are fine and one area that is a substantial problem. Temporary dissatisfaction is common and normal.",
+      "sources": [
+        {
+          "url": "https://labs.psychology.illinois.edu/~ediener/Documents/Understanding%20SWLS%20Scores.pdf",
+          "title": "Understanding Scores on the Satisfaction with Life Scale",
+          "year": 2006,
+          "authors": "Diener"
+        }
+      ]
+    },
+    {
+      "from": 20,
+      "to": 24,
+      "label": "Average",
+      "text": "The average life satisfaction in economically developed nations falls in this range. Most people here are generally satisfied but have some areas of life they would very much like to improve.",
+      "sources": [
+        {
+          "url": "https://labs.psychology.illinois.edu/~ediener/Documents/Understanding%20SWLS%20Scores.pdf",
+          "title": "Understanding Scores on the Satisfaction with Life Scale",
+          "year": 2006,
+          "authors": "Diener"
+        }
+      ]
+    },
+    {
+      "from": 25,
+      "to": 29,
+      "label": "High",
+      "text": "People who score in this range like their lives and feel that things are going well. Their lives are not perfect, but they feel that things are mostly good.",
+      "sources": [
+        {
+          "url": "https://labs.psychology.illinois.edu/~ediener/Documents/Understanding%20SWLS%20Scores.pdf",
+          "title": "Understanding Scores on the Satisfaction with Life Scale",
+          "year": 2006,
+          "authors": "Diener"
+        }
+      ]
+    },
+    {
+      "from": 30,
+      "to": 35,
+      "label": "Very high",
+      "text": "People who score in this range love their lives and feel that things are going very well. Their lives are not perfect, and being satisfied does not mean being complacent.",
+      "sources": [
+        {
+          "url": "https://labs.psychology.illinois.edu/~ediener/Documents/Understanding%20SWLS%20Scores.pdf",
+          "title": "Understanding Scores on the Satisfaction with Life Scale",
+          "year": 2006,
+          "authors": "Diener"
+        }
+      ]
+    }
+  ]
+}

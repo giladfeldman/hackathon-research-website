@@ -1,0 +1,75 @@
+# Tries the exact download zip on fresh Mac and Windows computers of GitHub (free for public repositories).
+# Started by hand only (gh workflow run real-computers.yml): never by a push, a pull request or a schedule.
+# No message is sent to the course author, and no AI is used.
+name: real-computers
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  HACKATHON_NO_BROWSER: "1"
+  HACKATHON_NO_PAUSE: "1"
+  HACKATHON_SHARE: "off"
+  PYTHONIOENCODING: utf-8
+  PYTHONUTF8: "1"
+defaults:
+  run:
+    shell: bash
+jobs:
+  try:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: What this computer is
+        run: |
+          python -c "import platform; print(platform.platform(), platform.machine(), platform.python_version())"
+          if [ "$RUNNER_OS" = macOS ]; then sw_vers; fi
+          command -v R Rscript pandoc quarto uv || true
+      - name: Build the zip, and compare it with the one that was tested before
+        run: |
+          python tools/build_zip.py | tee built.txt
+          grep -q "$(sed -n 's/^SHA-256: //p' built.txt)" TEST-RESULTS.md && echo "the same zip" || { echo "this is NOT the zip named in TEST-RESULTS.md"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/My folder é"
+          if [ "$RUNNER_OS" = macOS ]; then
+            unzip -q dist/*.zip -d "$RUNNER_TEMP/My folder é"
+            test -x "$RUNNER_TEMP/My folder é"/*/START-MAC.command      # a double-click needs this
+            xattr -r -w com.apple.quarantine "0081;00000000;Safari;" "$RUNNER_TEMP/My folder é"
+          else
+            python -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" dist/*.zip "$RUNNER_TEMP/My folder é"
+          fi
+      - name: Take away what these computers bring along and a new computer does not have
+        run: |
+          for t in Rscript R pandoc quarto; do
+            for i in 1 2 3; do p="$(command -v $t || true)"; [ -z "$p" ] || { echo "hiding $p"; if [ "$RUNNER_OS" = macOS ]; then sudo mv "$p" "$p.hidden"; else mv "$p" "$p.hidden"; fi; hash -r; }; done
+          done
+          if [ -d "/c/Program Files/R" ]; then mv "/c/Program Files/R" "/c/R-hidden"; fi
+          if [ -d /Library/Frameworks/R.framework ]; then sudo mv /Library/Frameworks/R.framework "$RUNNER_TEMP/R-hidden"; fi
+          for t in Rscript R pandoc quarto; do if command -v $t; then echo "still there: $t"; exit 1; fi; done
+      - name: Start file, before R is installed by us
+        run: |
+          cd "$RUNNER_TEMP/My folder é"/*/
+          if [ "$RUNNER_OS" = macOS ]; then ./START-MAC.command < /dev/null; else cmd //c START-WINDOWS.cmd < /dev/null; fi | tee "$RUNNER_TEMP/first.txt"
+          test -f start/started.txt      # start.py itself ran, not only the file around it
+          if ls kit/*.R > /dev/null 2>&1; then grep "R is not on this computer yet" "$RUNNER_TEMP/first.txt"; fi
+      - name: R from CRAN, as a newcomer installs it
+        if: hashFiles('kit/**/*.R') != ''
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: false
+      - name: Start file again
+        run: |
+          cd "$RUNNER_TEMP/My folder é"/*/
+          if [ "$RUNNER_OS" = macOS ]; then ./START-MAC.command < /dev/null; else cmd //c START-WINDOWS.cmd < /dev/null; fi | tee "$RUNNER_TEMP/second.txt"
+          if ls kit/*.R > /dev/null 2>&1; then grep "R found" "$RUNNER_TEMP/second.txt"; fi
+      - name: Every check, and the whole route on the unpacked zip
+        run: |
+          python -m pip install -q pytest -r slides/system/requirements.txt
+          HACKATHON_ROOT="$(cd "$RUNNER_TEMP/My folder é"/*/ && python -c 'import os; print(os.getcwd())')" python tools/check.py --tests

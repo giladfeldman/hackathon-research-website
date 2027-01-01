@@ -1,0 +1,13 @@
+{
+ "about": "Phrases the check looks for. A hit is a question for a reader: change the sentence, or allow it in tools/check.json with a reason.",
+ "terminal": {"why": "Learners act through the AI or by a double-click (K1)", "in": "learner",
+  "patterns": ["\\bopen (a|the|your) (terminal|command prompt|command line|powershell)\\b", "\\b(type|paste|run) (this|it|the following)( command)? (in|into) (a|the|your) (terminal|command line|powershell|console)\\b", "right-click\\W+(then )?open\\b[^.]{0,40}(mac|command)"]},
+ "blocking": {"why": "The AI helps; it does not refuse (K4)", "in": "ai",
+  "patterns": ["\\brefuse\\b(?! or argue)", "\\bdo not help\\b", "\\bstop (the|and tell the) (student|learner)\\b", "\\btell the (student|learner|user) to [^.]{3,60} and stop\\b", "\\bmust not proceed\\b"]},
+ "class_only": {"why": "Someone alone must be able to follow it (R1)", "in": "learner",
+  "patterns": ["\\bask your (teacher|instructor)\\b(?![^.]*\\b(or|alone)\\b)", "\\b(last|next) (week|class|session)\\b", "\\bas we saw\\b", "\\braise your hand\\b", "\\byour seat\\b", "\\bseat (number|[0-9])"]},
+ "ritual": {"why": "Never ask people to type that they did something (K8)", "in": "all",
+  "patterns": ["\\btype ['\"“]?(yes|done|completed|i (have )?(read|did)|stage \\d+ completed)"]},
+ "accusation": {"why": "We flag for review and never suggest fraud (H6)", "in": "all",
+  "patterns": ["\\bfraud(ulent|sters?)?\\b", "\\bfabricat(ed|ion)\\b", "\\bmisconduct\\b", "\\bfaked\\b"]}
+}

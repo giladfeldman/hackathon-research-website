@@ -1,0 +1,9 @@
+scale.json items[7] (i8).reverse: false — facts.txt says negative statements are 1, 4, 8, 9, 11 and 12 [2, p. 3], so item 8 is a negative statement and should be reversed.
+scale.json norms[0].sd: 3.77 — facts.txt says the comparison sample's standard deviation is 7.33 [1, p. 253, Table 2].
+insights.json bands[0].text: "A score in this range is a sign of depression." — facts.txt says there are no cut-offs and no clinical norms, and that the sources do not say a low score is an illness or that it shows one.
+insights.json bands[0].text: "People who score this low should see a doctor." — facts.txt says there are no cut-offs, no clinical norms exist, and no score shows by itself that somebody is high or low in self-compassion; the sources do not say a low score is an illness or shows one.
+insights.json bands[1].sources[0].doi: "10.1002/cpp.720" — facts.txt gives the paper's DOI as 10.1002/cpp.702.
+insights.json bands[2].from: 45 — facts.txt says the more-than-one-standard-deviation-above range on this site is 44 to 60.
+insights.json bands[2].text: "People with scores in this range treat themselves more kindly in difficult times than most people in the world do." — facts.txt says the sources do not say how people outside this sample score.
+insights.json bands[0].sources[1].year: 2021 — facts.txt describes the Neff sheet [2] as having no date.
+insights.json bands[2].sources[1].year: 2021 — facts.txt describes the Neff sheet [2] as having no date.

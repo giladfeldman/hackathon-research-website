@@ -1,0 +1,15 @@
+export function migrate(q: Q): Promise<void>;
+export function ensureProfile(q: Q, userId: string, ref?: string | null): Promise<Profile>;
+export function saveResponse(q: Q, userId: string, answers: Record<string, number>, score: number, scaleKey: string): Promise<void>;
+export function getResponse(q: Q, userId: string, scaleKey: string): Promise<{ score: number; answers: Record<string, number>; updated_at: string } | null>;
+export function comparisons(q: Q, profile: Profile, scaleKey: string, minN?: number, averages?: string): Promise<{ site: Group; invited: Group }>;
+export function setShare(q: Q, userId: string, share: boolean): Promise<void>;
+export function sharedProfile(q: Q, code: string, scaleKey: string): Promise<{ code: string; score: number } | null>;
+export function deleteEverything(q: Q, userId: string, opts?: { deleteLogin?: boolean }): Promise<void>;
+export function adminCounts(q: Q, scaleKey: string): Promise<{ people: number; completed: number; invited: number }>;
+export function exportRows(q: Q): Promise<any[]>;
+export function csvCell(v: unknown): string;
+export function csvTable(rows: any[], ids: string[], scaleKey: string): unknown[][];
+type Q = (text: string, params?: unknown[]) => Promise<any[]>;
+export type Profile = { user_id: string; invite_code: string; invited_by: string | null; share: boolean };
+export type Group = { n: number; waiting: number; hidden: boolean; mean?: number };

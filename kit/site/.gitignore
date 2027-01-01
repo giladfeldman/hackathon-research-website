@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vercel/
+.env
+.env.*
+next-env.d.ts
+*.tsbuildinfo
+
+.vercel
+.env*
+
+# the zip's guide/ folder (Word guides and class slides): not part of the website
+/guide/

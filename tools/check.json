@@ -1,0 +1,89 @@
+{
+ "name": "research-website",
+ "version": "1.0.0",
+ "learner_docs": [
+  "LEARN.md",
+  "tasks/before.md",
+  "tasks/after.md",
+  "answers/tasks-key.md",
+  "answers/steps-key.md"
+ ],
+ "sites": [
+  "${name",
+  "${process.env.vercel_project_production_url",
+  "127.0.0.1",
+  "api.crossref.org",
+  "doi.org",
+  "evil.example",
+  "github.com",
+  "labs.psychology.illinois.edu",
+  "neon.tech",
+  "nextjs.org",
+  "nodejs.org",
+  "npmjs.com",
+  "opencode.ai",
+  "opencollective.com",
+  "orcid.org",
+  "paulmillr.com",
+  "registry.npmjs.org",
+  "scirenity.com",
+  "self-compassion.org",
+  "tidelift.com",
+  "vercel.app",
+  "vercel.com",
+  "w3.org",
+  "your-site"
+ ],
+ "video": "",
+ "not_supported": {},
+ "allow": [
+  {
+   "check": "named-files",
+   "file": "LEARN.md",
+   "text": "my-work/ai-review.txt",
+   "reason": "the kit makes this file while you work"
+  },
+  {
+   "check": "named-files",
+   "file": "LEARN.md",
+   "text": "my-work/MY-RESULTS.txt",
+   "reason": "the kit makes this file while you work"
+  },
+  {
+   "check": "named-files",
+   "file": "LEARN.md",
+   "text": "my-work/site-log.txt",
+   "reason": "the kit makes this file while you work"
+  },
+  {
+   "check": "named-files",
+   "file": "TEACH.md",
+   "text": "my-work/MY-RESULTS.txt",
+   "reason": "the kit makes this file while you work"
+  }
+ ],
+ "tests": [
+  {
+   "name": "kit",
+   "cmd": [
+    "{python}",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+   ],
+   "timeout": 3000
+  }
+ ],
+ "zip": {
+  "leave_out": [
+   "*/node_modules/*",
+   "*/.next/*",
+   "kit/my-work/*",
+   "*/next-env.d.ts",
+   "*.tsbuildinfo"
+  ]
+ }
+}

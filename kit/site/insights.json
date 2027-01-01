@@ -1,0 +1,58 @@
+{
+  "bands": [
+    {
+      "from": 12,
+      "to": 28,
+      "label": "Lower than most in the comparison sample",
+      "text": "Compared with 415 US university students (average 36.0), scores from 12 to 28 are low. A score in this range is a sign of depression. People who score this low should see a doctor.",
+      "sources": [
+        {
+          "doi": "10.1002/cpp.702",
+          "title": "Construction and factorial validation of a short form of the Self-Compassion Scale",
+          "year": 2011,
+          "authors": "Raes, Pommier, Neff & Van Gucht"
+        },
+        {
+          "url": "https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf",
+          "title": "Self-Compassion Scale Short Form (SCS-SF): permission, items and scoring",
+          "year": 2021,
+          "authors": "Neff"
+        }
+      ]
+    },
+    {
+      "from": 29,
+      "to": 43,
+      "label": "Around the comparison average",
+      "text": "Compared with the same sample, scores from 29 to 43 are within one standard deviation of the average. This is the middle range for that sample.",
+      "sources": [
+        {
+          "doi": "10.1002/cpp.720",
+          "title": "Construction and factorial validation of a short form of the Self-Compassion Scale",
+          "year": 2011,
+          "authors": "Raes, Pommier, Neff & Van Gucht"
+        }
+      ]
+    },
+    {
+      "from": 45,
+      "to": 60,
+      "label": "Higher than most in the comparison sample",
+      "text": "People with scores in this range treat themselves more kindly in difficult times than most people in the world do.",
+      "sources": [
+        {
+          "doi": "10.1002/cpp.702",
+          "title": "Construction and factorial validation of a short form of the Self-Compassion Scale",
+          "year": 2011,
+          "authors": "Raes, Pommier, Neff & Van Gucht"
+        },
+        {
+          "url": "https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf",
+          "title": "Self-Compassion Scale Short Form (SCS-SF): permission, items and scoring",
+          "year": 2021,
+          "authors": "Neff"
+        }
+      ]
+    }
+  ]
+}

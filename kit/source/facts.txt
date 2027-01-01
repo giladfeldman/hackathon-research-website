@@ -1,0 +1,22 @@
+THE QUESTIONNAIRE AND ITS SOURCES: what they say, in our words, with the page
+===========================================================================
+Self-Compassion Scale, Short Form (SCS-SF).
+[1] Raes, F., Pommier, E., Neff, K. D., & Van Gucht, D. (2011). Construction and factorial validation of a short form of the
+    Self-Compassion Scale. Clinical Psychology & Psychotherapy, 18, 250-255. https://doi.org/10.1002/cpp.702
+[2] Neff, K. D. SCS-SF information: permission, items and scoring (a sheet of 4 pages, no date, not peer reviewed).
+    https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf
+
+Answers         1 (almost never) to 5 (almost always). [1, p. 251]
+Scoring         Turn the answers to the negative statements around (1 counts as 5, 2 as 4, 3 as 3, 4 as 2, 5 as 1). Then add all 12.
+                The sum runs from 12 to 60. [1, p. 251]
+Negative        statements 1, 4, 8, 9, 11 and 12. [2, p. 3]
+statements
+Comparison      415 students of the University of Texas at Austin, 272 of them women, 20.6 years old on average. [1, p. 251, Sample 3]
+sample          Their average is 36.00, with a standard deviation of 7.33. [1, p. 253, Table 2]
+Cut-offs        There are none. The sheet says that no clinical norms exist, and that no score shows by itself that somebody is
+                high or low in self-compassion. [2, p. 3]
+Ranges on       are ours, not from the paper: more than one standard deviation below the average of the sample (12 to 28), within one
+this site       standard deviation (29 to 43), and more than one standard deviation above it (44 to 60).
+Permission      Neff allows the use of the scale for any purpose. [2, p. 1]
+
+What the sources do not say: that a low score is an illness, that it shows one, or how people outside this sample score.

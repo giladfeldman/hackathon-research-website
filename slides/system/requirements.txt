@@ -1,0 +1,5 @@
+python-pptx==1.0.2
+PyYAML==6.0.3
+Pillow==12.2.0
+lxml
+python-docx

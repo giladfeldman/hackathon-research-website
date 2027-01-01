@@ -1,0 +1,6 @@
+scale.json item 8 reverse: stands as false; sources state negative statements are 1, 4, 8, 9, 11, and 12 (so item 8 should be true).
+scale.json norms standard deviation: stands as 3.77; sources state standard deviation is 7.33.
+insights.json band 1 text: stands as claiming low scores are a sign of depression and people who score low should see a doctor; sources state that no clinical norms exist, that no score shows by itself that somebody is high or low in self-compassion, and that sources do not say a low score is an illness or that it shows one.
+insights.json band 2 source DOI: stands as 10.1002/cpp.720; sources state the DOI is 10.1002/cpp.702.
+insights.json band 3 range: stands as from 45 to 60; sources state the range starting above one standard deviation is 44 to 60 (leaving score 44 missing).
+insights.json band 3 text: stands as claiming people with scores in this range treat themselves more kindly than most people in the world do; sources state sources do not say how people outside this sample score.

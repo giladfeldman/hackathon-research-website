@@ -1,0 +1,22 @@
+name: Something does not work
+description: A step, a text, a slide or the start file
+title: "Problem: "
+labels: [problem]
+body:
+  - type: markdown
+    attributes: {value: "This page is public. Please leave out names, student work, keys and folder names."}
+  - type: input
+    id: where
+    attributes: {label: "Which step or slide?", placeholder: "Step 1.2"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: "What did you do, what did you see, what did you expect?"}
+    validations: {required: true}
+  - type: dropdown
+    id: system
+    attributes: {label: "Your computer", options: [Windows, Mac, Codespace, Linux, "Not about a computer"]}
+    validations: {required: true}
+  - type: input
+    id: code
+    attributes: {label: "Report code, if the kit gave you one"}

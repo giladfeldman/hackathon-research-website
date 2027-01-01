@@ -1,0 +1,168 @@
+title: "Research website: be sure before you tell people"
+file: deck
+slides:
+  - kind: opening
+    time: 6 min
+    title: What does your score say about you?
+    subtitle: "A hackathon about pages that tell people who they are"
+    notes: >
+      Welcome. Do not explain the topic yet: the first short task shows what learners think now. Hand it out at once, six minutes, alone, no AI.
+      Nobody will have to enter answers of their own today: the visitor of the page, Ada, is invented.
+  - kind: question
+    time: 1 min
+    title: Who checked this sentence?
+    body:
+      - big: {value: "18 of 40", size: 80}
+      - text: {text: "\"Scores below 20 show a reading problem.\" From the page in the first short task.", size: 26}
+    notes: >
+      Read the sentence aloud, as if you were the person who got this score. Ask what they would want to know before they believe it. Do not answer.
+      Leave the sentence on the board; the last slide comes back to it. Today's page makes claims like this one, and names real articles for them.
+  - kind: goals
+    time: 1 min
+    title: What you will be able to do
+    body:
+      - table: [[You can, You show it by], [work out a page's numbers again, "Ada's score, by hand"], [say what a source supports, "a list of faults, with the line that shows each"], [say whether an average gives somebody away, "Ben's score, from two averages"]]
+    notes: >
+      Read the three lines. Nobody writes code today; two simple files are read line by line. The same checks fit a leaflet, a poster or a feedback
+      letter to participants, not only a website.
+  - kind: predict
+    time: 2 min
+    title: Six planted faults. Who finds how many?
+    body:
+      - pairs:
+          - [You, "ten minutes with the source: ___ of 6"]
+          - [Automatic checks, "a small program: ___ of 6"]
+          - [A free AI, "with the same source: ___ of 6"]
+      - text: {text: "And: can you find out one person's score from averages of five or more?", size: 24}
+    notes: >
+      Everyone writes three numbers and a yes or no in the notes file under 1.1 before the page opens. Do not comment on the guesses. Learning alone:
+      write them down too, there is nothing to compare with otherwise.
+  - kind: do
+    time: 14 min
+    title: "Part 1: be Ada"
+    body:
+      - steps:
+          - [Answer, "her 12 answers, in the page"]
+          - [Read, "her profile, as if it were yours"]
+          - [Add up, "by hand, with the rule"]
+    finish: "**Done: you know whether the page is right.**"
+    notes: >
+      Steps 1.1 and 1.2 of the guide. The site runs on the learner's own computer; starting it takes up to two minutes. Anyone without Node.js uses the picture of
+      the same page. Do not tell them that the page is wrong: the sum by hand shows it.
+  - kind: reveal
+    time: 3 min
+    title: Ada read a text that is not hers
+    split: 50
+    left:
+      - big: {value: "26", text: "said the page, and it showed how", size: 88}
+    right:
+      - big: {value: "30", text: "says the rule of the authors", size: 88}
+    foot: "Invented visitor. Rule: Raes, Pommier, Neff & Van Gucht (2011), p. 251"
+    notes: >
+      One statement should be turned around and was not. Four points move Ada into another range, with a text about depression. Ask: the page showed a table
+      of how it got the 26, so why did nobody notice? The table shows what the page did, not what it should have done.
+  - kind: do
+    time: 10 min
+    title: "Part 2: hunt, without an AI"
+    body:
+      - steps:
+          - [Open, "two files and facts.txt"]
+          - [Compare, "line by line"]
+          - [Write, "what stands there, what the source says"]
+    finish: "**Done: your own list.**"
+    notes: >
+      Step 2.1 of the guide, alone and silent. Whoever is stuck after five minutes asks of each sentence: who says so, and about whom? They already know one of the
+      six. Do not collect the answers yet; step 2.4 shows them.
+  - kind: do
+    time: 12 min
+    title: Now the checks, and an AI
+    body:
+      - steps:
+          - [Run, "the automatic checks"]
+          - [Ask, "a free AI, same files"]
+          - [Count, "found, missed, false alarms"]
+    finish: "**Done: three counts, one line.**"
+    notes: >
+      Steps 2.2 to 2.4 of the guide. The AI needs 1 to 5 minutes; meanwhile learners compare the checks with their own list. Whatever the AI calls wrong
+      beyond the six has to be looked up in facts.txt. Late: answer n in step 2.3 and use the recorded answer.
+  - kind: reveal
+    time: 3 min
+    title: "A PASS says: this article exists"
+    body:
+      - table: [["Fault", "The checks", "Two free AIs"], ["a score without a text, a wrong DOI", "**2 of 2**", "2 of 2"], ["a wrong rule, a wrong number", "0 of 2", "2 of 2"], ["a claim about illness, about the world", "0 of 2", "2 of 2"]]
+    foot: "Recorded answers of two free AIs, one try each, January 2027. They had the source in front of them"
+    notes: >
+      The checks do what they say: a PASS means that an article with this title and year exists. Both recorded AIs found all six, without a false alarm. Compare with the class: whose AI missed one?
+      Ask why the AI may have been so good here: facts.txt lay in front of it. Who wrote facts.txt? Somebody who had read the paper. Without it, the AI would have to remember.
+  - kind: do
+    time: 8 min
+    title: Repair it, and meet Ada again
+    body:
+      - steps:
+          - [Repair, "an AI, or you"]
+          - [Compare, "before and after"]
+          - [Read, "Ada's new text"]
+    finish: "**Done: 30 points, and a text with a source.**"
+    notes: >
+      Step 2.5 of the guide. The menu keeps the files of before the repair, so learners can see whether the AI also changed something that was right. Late: answer n
+      and take the repaired files. Ask one learner to read the new text aloud and to say which words of it the source supports.
+  - kind: do
+    time: 10 min
+    title: "Part 3: only averages. Safe?"
+    body:
+      - steps:
+          - [Note, "the average of five people"]
+          - [Wait, "Ben answers, too"]
+          - [Work out, "what Ben scored"]
+    finish: "**Done: Ben's score, which nobody showed you.**"
+    notes: >
+      Step 3.1 of the guide. Six times the new average minus five times the old one. The page rounds, and scores are whole numbers, so the answer is exact. Let
+      learners find the sum themselves for some minutes before you write it on the board.
+  - kind: do
+    time: 4 min
+    title: Another rule, the same Ben
+    body:
+      - pairs:
+          - [Before, "a new average after every person"]
+          - [Now, "a new average after every fifth person"]
+      - text: {text: "Guess first: what does the average do when Ben joins?", size: 26}
+    finish: "**Done: you saw what the page shows now.**"
+    notes: >
+      Step 3.2 of the guide. The average stays as it was, and says that it comes from the first five people. Ask what is still possible: whoever knows
+      four of the five scores knows the fifth. An average that was shown stays, also when somebody leaves; otherwise that change would give a person away.
+  - kind: check
+    time: 2 min
+    title: Twenty people, one leaves. Problem?
+    body:
+      - text: {text: "A course page shows the average grade of 20 people. One drops out. The page shows the new average.", size: 26}
+      - pairs:
+          - [A, "no, 20 is a large group"]
+          - [B, "yes, for the one who left"]
+          - [C, "only if the names are shown"]
+    notes: >
+      Everyone shows A, B or C. The answer is B: 20 times the old average minus 19 times the new one. Whoever says A thinks of the size of the group; it is the difference
+      between two averages that tells. Whoever says C forgets that the others know who left.
+  - kind: do
+    time: 5 min
+    title: "Part 4: write your rule"
+    body:
+      - steps:
+          - [Pick, "a page or leaflet you will make"]
+          - [Choose, "what you check, against what"]
+          - [Say why, "with a number from today"]
+    finish: "**Done: one check, one source, one reason.**"
+    notes: >
+      Step 4.1 of the guide collects the results on one page. "I read it carefully" is weak; "I work out one person's score by hand from the paper" is strong. Let two or
+      three learners read theirs aloud.
+  - kind: reflect
+    time: 9 min
+    title: Where was the AI wrong? How did you know?
+    body:
+      - pairs:
+          - [Name one, "error, or a point you checked"]
+          - [Say how, "you checked: file, page or DOI"]
+          - [Decide, "what you check before others see it"]
+    foot: "Free to use, change and share (AGPL-3.0)  ·  scirenity.com"
+    notes: >
+      Second short task first, six minutes alone. Then this slide. "It looked wrong" is not a check; working out the sum or opening the DOI is. Then return to
+      the sentence on the board: the source gives no cut-offs, and a low score on enjoying reading is not a problem with reading.

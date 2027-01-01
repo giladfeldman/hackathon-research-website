@@ -1,0 +1,106 @@
+{
+  "verified": true,
+  "name": "Self-Compassion Scale – Short Form",
+  "short": "SCS-SF",
+  "about": "Twelve statements about how you typically treat yourself in difficult times. Takes about two minutes.",
+  "source": {
+    "doi": "10.1002/cpp.702",
+    "title": "Construction and factorial validation of a short form of the Self-Compassion Scale",
+    "year": 2011,
+    "authors": "Raes, Pommier, Neff & Van Gucht"
+  },
+  "licence": "Free for any purpose. Source: Kristin Neff's permission letter and scoring sheet (self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf, p. 1): 'Dr. Kristin Neff grants permission to use the Self-Compassion Scale Short Form (Raes et al., 2011) for any purpose whatsoever, including research, clinical work, teaching, etc.' Cite Raes, Pommier, Neff & Van Gucht (2011).",
+  "instructions": "How I typically act towards myself in difficult times. Please read each statement carefully before answering. Indicate how often you behave in the stated manner, using the following scale.",
+  "response": {
+    "min": 1,
+    "max": 5,
+    "labels": [
+      "Almost never",
+      "",
+      "",
+      "",
+      "Almost always"
+    ]
+  },
+  "items": [
+    {
+      "id": "i1",
+      "text": "When I fail at something important to me I become consumed by feelings of inadequacy.",
+      "reverse": true
+    },
+    {
+      "id": "i2",
+      "text": "I try to be understanding and patient towards those aspects of my personality I don’t like.",
+      "reverse": false
+    },
+    {
+      "id": "i3",
+      "text": "When something painful happens I try to take a balanced view of the situation.",
+      "reverse": false
+    },
+    {
+      "id": "i4",
+      "text": "When I’m feeling down, I tend to feel like most other people are probably happier than I am.",
+      "reverse": true
+    },
+    {
+      "id": "i5",
+      "text": "I try to see my failings as part of the human condition.",
+      "reverse": false
+    },
+    {
+      "id": "i6",
+      "text": "When I’m going through a very hard time, I give myself the caring and tenderness I need.",
+      "reverse": false
+    },
+    {
+      "id": "i7",
+      "text": "When something upsets me I try to keep my emotions in balance.",
+      "reverse": false
+    },
+    {
+      "id": "i8",
+      "text": "When I fail at something that’s important to me, I tend to feel alone in my failure",
+      "reverse": true
+    },
+    {
+      "id": "i9",
+      "text": "When I’m feeling down I tend to obsess and fixate on everything that’s wrong",
+      "reverse": true
+    },
+    {
+      "id": "i10",
+      "text": "When I feel inadequate in some way, I try to remind myself that feelings of inadequacy are shared by most people.",
+      "reverse": false
+    },
+    {
+      "id": "i11",
+      "text": "I’m disapproving and judgmental about my own flaws and inadequacies.",
+      "reverse": true
+    },
+    {
+      "id": "i12",
+      "text": "I’m intolerant and impatient towards those aspects of my personality I don’t like.",
+      "reverse": true
+    }
+  ],
+  "scoring": {
+    "method": "sum",
+    "min": 12,
+    "max": 60
+  },
+  "norms": [
+    {
+      "group": "Students at the University of Texas at Austin, English-language validation sample (Sample 3)",
+      "n": 415,
+      "mean": 36,
+      "sd": 7.33,
+      "source": {
+        "doi": "10.1002/cpp.702",
+        "title": "Construction and factorial validation of a short form of the Self-Compassion Scale",
+        "year": 2011,
+        "authors": "Raes, Pommier, Neff & Van Gucht"
+      }
+    }
+  ]
+}

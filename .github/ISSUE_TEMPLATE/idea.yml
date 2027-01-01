@@ -1,0 +1,12 @@
+name: An idea, or how it went in class
+description: Suggest a change, or answer the five questions after teaching it
+title: "Idea: "
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: "Your idea, or your answers to the five questions in TEACH.md"}
+    validations: {required: true}
+  - type: textarea
+    id: gain
+    attributes: {label: "What would learners be able to do that they cannot do now?"}

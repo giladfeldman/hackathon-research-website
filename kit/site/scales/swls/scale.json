@@ -1,0 +1,73 @@
+{
+  "verified": true,
+  "name": "Satisfaction With Life Scale",
+  "short": "SWLS",
+  "about": "Five statements about how satisfied you are with your life as a whole. Takes about one minute.",
+  "source": {
+    "doi": "10.1207/s15327752jpa4901_13",
+    "title": "The Satisfaction With Life Scale",
+    "year": 1985,
+    "authors": "Diener, Emmons, Larsen & Griffin"
+  },
+  "licence": "Free to use without permission or charge by 'all professionals (researchers and practitioners)' (authors' page wording; whether students count is not stated), crediting Diener, Emmons, Larsen & Griffin (1985). Sources: the authors' scale page (labs.psychology.illinois.edu/~ediener/SWLS.html) and Pavot & Diener (1993, p. 172): 'Permission is not needed to use it.'",
+  "instructions": "Below are five statements with which you may agree or disagree. Using the 1-7 scale below, indicate your agreement with each item. Please be open and honest in your responding.",
+  "response": {
+    "min": 1,
+    "max": 7,
+    "labels": [
+      "Strongly disagree",
+      "Disagree",
+      "Slightly disagree",
+      "Neither agree nor disagree",
+      "Slightly agree",
+      "Agree",
+      "Strongly agree"
+    ]
+  },
+  "items": [
+    {
+      "id": "i1",
+      "text": "In most ways my life is close to my ideal.",
+      "reverse": false
+    },
+    {
+      "id": "i2",
+      "text": "The conditions of my life are excellent.",
+      "reverse": false
+    },
+    {
+      "id": "i3",
+      "text": "I am satisfied with my life.",
+      "reverse": false
+    },
+    {
+      "id": "i4",
+      "text": "So far I have gotten the important things I want in life.",
+      "reverse": false
+    },
+    {
+      "id": "i5",
+      "text": "If I could live my life over, I would change almost nothing.",
+      "reverse": false
+    }
+  ],
+  "scoring": {
+    "method": "sum",
+    "min": 5,
+    "max": 35
+  },
+  "norms": [
+    {
+      "group": "US undergraduates, University of Illinois introductory psychology classes (original validation sample, Study 1)",
+      "n": 176,
+      "mean": 23.5,
+      "sd": 6.43,
+      "source": {
+        "doi": "10.1207/s15327752jpa4901_13",
+        "title": "The Satisfaction With Life Scale",
+        "year": 1985,
+        "authors": "Diener, Emmons, Larsen & Griffin"
+      }
+    }
+  ]
+}

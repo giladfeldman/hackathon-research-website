@@ -1,0 +1,92 @@
+{
+  "verified": false,
+  "name": "Flourishing Scale",
+  "short": "FS",
+  "about": "Eight statements about how you see yourself in important areas of life: relationships, purpose, competence, optimism. Takes about one minute.",
+  "source": {
+    "doi": "10.1007/s11205-009-9493-y",
+    "title": "New well-being measures: Short scales to assess flourishing and positive and negative feelings",
+    "year": 2010,
+    "authors": "Diener, Wirtz, Tov, Kim-Prieto, Choi, Oishi & Biswas-Diener"
+  },
+  "licence": "Free to use with credit; no permission needed. Source: the paper's appendix, 'Permission for Using the Scales' (Diener et al. 2010, p. 155): 'Although copyrighted, the SPANE and Flourishing Scale may be used as long as proper credit is given. Permission is not needed to employ the scales'. Copyright Ed Diener and Robert Biswas-Diener. Cite Diener et al. (2010).",
+  "instructions": "Below are eight statements with which you may agree or disagree. Using the 1–7 scale below, indicate your agreement with each item by indicating that response for each statement.",
+  "response": {
+    "min": 1,
+    "max": 7,
+    "labels": [
+      "Strongly disagree",
+      "Disagree",
+      "Slightly disagree",
+      "Mixed or neither agree nor disagree",
+      "Slightly agree",
+      "Agree",
+      "Strongly agree"
+    ]
+  },
+  "items": [
+    {
+      "id": "i1",
+      "text": "I lead a purposeful and meaningful life",
+      "reverse": false
+    },
+    {
+      "id": "i2",
+      "text": "My social relationships are supportive and rewarding",
+      "reverse": false
+    },
+    {
+      "id": "i3",
+      "text": "I am engaged and interested in my daily activities",
+      "reverse": false
+    },
+    {
+      "id": "i4",
+      "text": "I actively contribute to the happiness and well-being of others",
+      "reverse": false
+    },
+    {
+      "id": "i5",
+      "text": "I am competent and capable in the activities that are important to me",
+      "reverse": false
+    },
+    {
+      "id": "i6",
+      "text": "I am a good person and live a good life",
+      "reverse": false
+    },
+    {
+      "id": "i7",
+      "text": "I am optimistic about my future",
+      "reverse": false
+    },
+    {
+      "id": "i8",
+      "text": "People respect me",
+      "reverse": false
+    }
+  ],
+  "scoring": {
+    "method": "sum",
+    "min": 8,
+    "max": 56
+  },
+  "norms": [
+    {
+      "group": "College students at six universities (USA and Singapore), fall 2008; n per statistic 681-688 of 689, the lowest is given here",
+      "n": 681,
+      "mean": 44.97,
+      "sd": 6.56,
+      "university_means_range": [
+        42.6,
+        48.1
+      ],
+      "source": {
+        "doi": "10.1007/s11205-009-9493-y",
+        "title": "New well-being measures: Short scales to assess flourishing and positive and negative feelings",
+        "year": 2010,
+        "authors": "Diener, Wirtz, Tov, Kim-Prieto, Choi, Oishi & Biswas-Diener"
+      }
+    }
+  ]
+}
