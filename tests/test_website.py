@@ -288,7 +288,7 @@ class Site(unittest.TestCase):
         if not menu.node() or not (ON_GITHUB or (TRY / "kit/site/node_modules").is_dir()):
             self.skipTest("NOT RUN: Node.js or the building blocks of the site are not on this computer (start step 1.1 once)")
         try:
-            from playwright.sync_api import sync_playwright
+            from playwright.sync_api import Error, sync_playwright
         except ImportError:
             self.skipTest("NOT RUN: the package playwright is not on this computer")
         spec = importlib.util.spec_from_file_location("menu_live", TRY / "kit/menu.py")
@@ -307,8 +307,17 @@ class Site(unittest.TestCase):
                     pg.wait_for_function("(document.querySelector('main') || {innerText: ''}).innerText.trim().length > 200")
                     return pg.inner_text("main")
 
+                def open_page(path):
+                    for left in (3, 2, 1, 0):      # after a change of the files the page reloads by itself, sometimes at this very moment
+                        try:
+                            return pg.goto(m.server["url"] + path)
+                        except Error as e:
+                            if "interrupted by another navigation" not in str(e) or not left:
+                                raise
+                            pg.wait_for_load_state()
+
                 def profile():
-                    pg.goto(m.server["url"] + "/me")
+                    open_page("/me")
                     return read_page()
 
                 self.assertEqual(m.faults_left(m.SITE / "scale.json", m.SITE / "insights.json"), [1, 2, 3, 4, 5, 6])
@@ -349,7 +358,7 @@ class Site(unittest.TestCase):
                 self.assertTrue(m.averages("steps"))
                 m.joins()
                 self.assertIn("Average 33 (n = 5; 1 more will count when there are 5 new ones)", profile())
-                self.assertIn("An average stays as it", pg.goto(m.server["url"] + "/privacy") and read_page())
+                self.assertIn("An average stays as it", open_page("/privacy") and read_page())
                 b.close()
         finally:
             m.stop()
