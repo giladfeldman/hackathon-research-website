@@ -9,7 +9,7 @@ Version 1.0.0. The zip offered for download has SHA-256: 04b23cf1d01b00481ebbe4c
 | The recorded answers: the review (step 2.3) and the repair (step 2.5) | Windows 11, OpenCode, requests as the menu sends them | REAL-AI: the free AIs named in `kit/recorded/README.txt` | the two recorded reviews found 6 of 6. Three other free AIs gave no answer within 5 minutes that day | 2027-01-01 |
 | Slides: automatic check; all 15 looked at as pictures | Windows 11, hidden PowerPoint | LOCAL-OS | passed | 2027-01-01 |
 | `LEARN.md` followed by a beginner | Windows 11 | SIMULATED-LEARNER, on the version before the last corrections | finished; 13 unclear points, 12 corrected, one is named in `TODO.md` | 2027-01-01 |
-| Start file, then the whole route, on the unpacked zip | fresh Mac and Windows computers | NOT RUN | | |
+| Start file, then every check and the whole route without an AI, on the unpacked zip; the site itself, from a fresh install, in Safari's engine on the Macs and in Chromium on Windows; the AI steps with a stand-in | fresh computers at GitHub: Mac with an Apple chip (macOS 26), Mac with an Intel chip (macOS 15), Windows Server 2025. Python was there already | REAL-OS: the workflow `real-computers.yml`; the same zip | passed on all three | 2027-01-01 |
 | Putting the site online (Part 5) | Vercel and Neon | NOT RUN with this version; an earlier version went online in December 2026 | | |
 | An AI step on a Mac | | NOT RUN | | |
 | In a class | | NOT RUN: an earlier version was prepared for a class | | |
