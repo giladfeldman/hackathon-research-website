@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { authClient } from '@/lib/auth/client';
 
 // GitHub appears only once the site owner has registered a GitHub app (see the guide, bonus part).
@@ -11,6 +11,8 @@ export default function SignIn({ github, local }: { github: boolean; local?: boo
 function LocalSignIn() {
   const [name, setName] = useState('');
   const [error, setError] = useState('');
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []); // on a slow computer the page shows before it works: until then nothing can be typed and lost
   async function go(e: React.FormEvent) {
     e.preventDefault();
     const res = await fetch('/api/local/sign-in', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) });
@@ -20,8 +22,8 @@ function LocalSignIn() {
   return (
     <form className="sign-in" onSubmit={go}>
       <label htmlFor="visitor">Your name on this computer</label>{' '}
-      <input id="visitor" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" maxLength={30} />{' '}
-      <button className="btn" type="submit">Continue</button>
+      <input id="visitor" disabled={!ready} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" maxLength={30} />{' '}
+      <button className="btn" type="submit" disabled={!ready}>{ready ? 'Continue' : 'One moment...'}</button>
       {error && <p role="alert" className="error-text">{error}</p>}
       <p className="muted">This is the preview on your own computer: nothing leaves it. A published site has a real login here.</p>
     </form>

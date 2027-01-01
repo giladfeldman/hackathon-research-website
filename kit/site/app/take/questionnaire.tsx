@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type Item = { id: string; text: string };
 
@@ -8,6 +8,8 @@ export default function Questionnaire({ items, labels, min }: { items: Item[]; l
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []); // until the page works, a click would be lost
   const answered = items.filter((it) => answers[it.id] != null).length;
   const done = answered === items.length;
   const top = min + labels.length - 1;
@@ -34,7 +36,7 @@ export default function Questionnaire({ items, labels, min }: { items: Item[]; l
   }
 
   return (
-    <div>
+    <div inert={!ready}>
       <div className="progress" role="status" aria-live="polite">
         <div className="progress-head">
           <b>{answered} of {items.length} answered</b>

@@ -76,7 +76,7 @@ class Kit:
     def go(self, answers, *args, ai=False, **env):
         f = self.top / "answers.txt"
         f.write_text("\n".join(answers), encoding="utf-8")
-        e = {**os.environ, "HACKATHON_ANSWERS": str(f), "HACKATHON_NO_BROWSER": "1", "HACKATHON_SHARE": "off", "PYTHONIOENCODING": "utf-8", "SEEN": str(self.seen), "GOOD": str(ROOT / "answers"),
+        e = {**os.environ, "HACKATHON_ANSWERS": str(f), "HACKATHON_NO_BROWSER": "1", "HACKATHON_SHARE": "off", "PYTHONIOENCODING": "utf-8", "SEEN": str(self.seen), "XDG_DATA_HOME": str(self.top / "data"), "GOOD": str(ROOT / "answers"),
              "HACKATHON_NODE": "no-such-program", "HACKATHON_OPENCODE": f"{sys.executable}|{self.top / 'ai.py'}" if ai else "", **env}
         if not ai:
             e.update(PATH="", HOME=str(self.top), USERPROFILE=str(self.top))
@@ -281,7 +281,7 @@ class Site(unittest.TestCase):
     """The site on this computer, in a real browser that nobody sees: WebKit (as in Safari) on a Mac, Chromium (as in Chrome and Edge) elsewhere."""
 
     def test_ada_ben_and_the_two_rules(self):
-        engine = "webkit" if sys.platform == "darwin" else "chromium"
+        engine = os.environ.get("HACKATHON_BROWSER") or ("webkit" if sys.platform == "darwin" else "chromium")
         if ON_GITHUB:
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "playwright"], check=True)
             subprocess.run([sys.executable, "-m", "playwright", "install", engine], check=True)
@@ -303,9 +303,13 @@ class Site(unittest.TestCase):
                 pg = b.new_page()
                 pg.set_default_timeout(180000)
 
+                def read_page():      # the frame of a page comes first, its text a moment later
+                    pg.wait_for_function("(document.querySelector('main') || {innerText: ''}).innerText.trim().length > 200")
+                    return pg.inner_text("main")
+
                 def profile():
                     pg.goto(m.server["url"] + "/me")
-                    return pg.inner_text("main")
+                    return read_page()
 
                 self.assertEqual(m.faults_left(m.SITE / "scale.json", m.SITE / "insights.json"), [1, 2, 3, 4, 5, 6])
                 self.assertTrue(m.start(), m.text(m.MINE / "site-log.txt")[-2000:] + m.text(m.MINE / "install-log.txt")[-2000:])
@@ -318,7 +322,7 @@ class Site(unittest.TestCase):
                 pg.locator("label.consent").click()
                 pg.click("text=See my profile")
                 pg.wait_for_url("**/me")
-                draft = pg.inner_text("main")
+                draft = read_page()
                 for text in ("26\n", "a sign of depression", "SD 3.77"):
                     self.assertIn(text, draft)
                 self.assertIn(m.server["url"] + "/join/", pg.content())
@@ -345,7 +349,7 @@ class Site(unittest.TestCase):
                 self.assertTrue(m.averages("steps"))
                 m.joins()
                 self.assertIn("Average 33 (n = 5; 1 more will count when there are 5 new ones)", profile())
-                self.assertIn("An average stays as it", pg.goto(m.server["url"] + "/privacy") and pg.inner_text("main"))
+                self.assertIn("An average stays as it", pg.goto(m.server["url"] + "/privacy") and read_page())
                 b.close()
         finally:
             m.stop()
