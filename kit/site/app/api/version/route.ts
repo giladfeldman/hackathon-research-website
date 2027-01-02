@@ -8,7 +8,6 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   return Response.json({
     commit: process.env.VERCEL_GIT_COMMIT_SHA || null,
-    deployment: process.env.VERCEL_DEPLOYMENT_ID || null, // go-online.mjs sees by this that the address is really this site
     production: process.env.VERCEL_ENV === 'production',
   });
 }
