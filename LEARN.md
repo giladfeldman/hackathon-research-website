@@ -165,7 +165,7 @@ You need three free accounts (GitHub, Vercel, Neon), a Google account to sign in
 
 **Check yourself:** Who can read the answers of your visitors now? *Answer first; what we say is at the end of this guide.*
 
-**This way was tried with an earlier version of the site, in December 2026, not with this one.** If it stops, the message says where; you can go on with the site on your computer.
+**This way was tried on 2 January 2027, on Windows, without an AI and without the sign-in with Google.** If it stops, the message says where; you can go on with the site on your computer. Your address may have something added to the name you chose (*my-site-tau.vercel.app*): use only the address that the script names, for a similar one can be somebody else's site.
 
 ## Your own idea
 - **Another questionnaire.** `kit/site/scales` holds two more. Before you use one, look for what its page should not say.

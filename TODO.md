@@ -6,7 +6,7 @@ What does not work, who notices it, and what you can do meanwhile. Report anothe
 None known.
 
 ## Worth fixing
-- **Putting the site online was not tried with this version.** An earlier version went online in this way in December 2026. Until somebody has done it again, Part 5 may stop somewhere. Parts 1 to 4 do not need it.
+- **Putting the site online was tried only in part.** On 2 January 2027 the script put a site online, with a paid Vercel account and invented visitors. Not tried: signing in with Google on that site, the free Hobby plan, and the steps done by an AI. Parts 1 to 4 do not need any of it.
 - **The AI steps were not tried on a Mac.** If one stops there, answer *n*: every step also works with the recorded answers. Please tell us what you saw.
 - **Nobody has used this version in a class yet.** If you teach it, `TEACH.md` ends with five short questions for you.
 - **Whoever knows four scores of a group of five knows the fifth,** also under the rule of step 3.2, for example somebody who signs in with four accounts. A larger group makes that harder: `MIN_GROUP` in `kit/site/lib/core.mjs`.

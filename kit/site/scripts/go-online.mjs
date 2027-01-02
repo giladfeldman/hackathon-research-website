@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { basename } from 'node:path';
 import { migrate } from '../lib/store.mjs';
+import { published, isOurs } from './address.mjs';
 
 const NEON = 'npx --yes neonctl@9.15.5';
 const VERCEL = 'npx --yes vercel@65.16.0';
@@ -91,7 +92,7 @@ const settings = [
 if (!has('NEON_AUTH_COOKIE_SECRET')) settings.push(['NEON_AUTH_COOKIE_SECRET', randomBytes(32).toString('base64'), true]);
 for (const [key, value, secret] of settings) {
   const r = run(`${VERCEL} env add ${key} production --force ${secret ? '--sensitive' : ''}`, { input: value });
-  if (!r.ok) fail(`could not save the setting ${key} in Vercel.`, r.err);
+  if (!r.ok) fail(`could not save the setting ${key} in Vercel. Running this again is safe.`, (r.err || r.out).replaceAll(value, '(hidden)'));
   console.log(`Saved ${key}.`);
 }
 
@@ -107,13 +108,24 @@ step('Publishing (takes 1-2 minutes)');
 const dep = run(`${VERCEL} deploy --prod --yes`);
 const text = `${dep.out}\n${dep.err}`;
 if (!dep.ok) fail('Vercel could not publish the site.', text);
-const alias = (text.match(/Aliased:\s*(https:\/\/\S+)/) || [])[1];
-const site = (alias || `https://${name}.vercel.app`).replace(/\/$/, '');
-if (!/^https:\/\/[a-z0-9.-]+$/.test(site)) fail(`unexpected site address from Vercel: ${site}`);
-console.log(`Published at ${site}`);
+const { site, id } = published(dep.out, dep.err);
+if (!site) fail('the site is published, but Vercel did not say at which address. Look for your project on https://vercel.com/dashboard and open its "Domains"; do not guess the address.', text);
+let ours = false;
+for (let i = 0; i < 12 && !ours; i++) {
+  if (i) await new Promise((r) => setTimeout(r, 5000));
+  ours = await isOurs(site, id);
+}
+if (!ours) fail(`${site} does not answer as the site that was just published, so the login was not opened for it. Do not sign in there; wait two minutes and run this again.`);
+console.log(`Published at ${site} (checked: it is this site)`);
 
 step('Allow the login to return to this address');
 const domains = json(`${NEON} neon-auth domain list --project-id ${P} -o json`);
+const guessed = `https://${name}.vercel.app`; // version 1.0.0 of this kit could add this address although it is somebody else's
+if (guessed !== site && Array.isArray(domains) && domains.some((d) => d.domain === guessed)) {
+  const del = run(`${NEON} neon-auth domain delete ${guessed} --project-id ${P} -o json`);
+  if (!del.ok) fail(`the login still trusts ${guessed}, which is not your site. Remove it: npx --yes neonctl@9.15.5 neon-auth domain delete ${guessed} --project-id ${P}`);
+  console.log(`Removed ${guessed}: it is not your site.`);
+}
 if (Array.isArray(domains) && domains.some((d) => (d.domain || '').replace(/\/$/, '') === site)) {
   console.log('Already allowed.');
 } else {
@@ -123,6 +135,10 @@ if (Array.isArray(domains) && domains.some((d) => (d.domain || '').replace(/\/$/
 }
 
 step('Checking the published site');
-const res = await fetch(site, { redirect: 'manual' }).catch(() => null);
+let res = null;
+for (let i = 0; i < 6 && res?.status !== 200; i++) { // one lost answer is no broken site
+  if (i) await new Promise((r) => setTimeout(r, 5000));
+  res = await fetch(site, { redirect: 'manual' }).catch(() => null);
+}
 if (!res || res.status !== 200) fail(`the site did not answer with 200 (got ${res ? res.status : 'no answer'}). Wait a minute and open it again.`);
 console.log(`The site answers (200).\n\nYOUR SITE: ${site}\nSign in with Google there. Admin page (for ${admin} only): ${site}/admin`);

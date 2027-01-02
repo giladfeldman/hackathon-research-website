@@ -31,7 +31,7 @@ Two files hold what the site says: `scale.json` (the questionnaire, its scoring 
 3. Ask the learner for the Google email they will sign in with (it becomes the site's admin). Then run
    `node scripts/go-online.mjs --admin <their email>` and wait (2-4 minutes). It creates the database and the
    login in the EU, the Vercel project in Frankfurt, saves the settings without showing them, creates the tables,
-   publishes, and checks the site. It ends with `YOUR SITE: https://....vercel.app`. Open that in the browser.
+   publishes, and checks the site. It ends with `YOUR SITE: https://....vercel.app`. Open exactly that address in the browser; never guess one, a similar address can be somebody else's site.
    It is safe to run again: it reuses what exists.
 4. If it says STOPPED, read the reason it gives, explain it in one sentence, fix that one thing, and run it again.
    If it stops twice at the same place, look deeper: read the script's code at that step, explain what you think
